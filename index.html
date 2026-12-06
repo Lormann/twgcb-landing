@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TWGCB-05-001 AWS 政府組態基準 57 項合規體檢與落地套件｜idanBean 艾即思科技</title>
+<meta name="description" content="依據國家資通安全研究院 TWGCB-05-001 正式版 v1.0 打造。60 秒完成 AWS 基礎環境 57 項零資料讀取唯讀體檢與分級防呆修復，支援 Kiro / Antigravity / Claude Code / Codex / Cursor 五大 AI 工具開箱陪跑。">
+<style>
+/* ── idanBean Technology 品牌設計系統（Inline 獨立上線版） ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brand-green:        #08796B;
+  --brand-green-dark:   #067060;
+  --brand-gray:         #3F2F33;
+  --brand-red:          #A43B30;
+  --brand-yellow:       #8B6914;
+  --mid-gray:           #898989;
+
+  --bg:                 #F5F7F6;
+  --surface:            #FFFFFF;
+  --surface-2:          #F5F7F6;
+  --border:             #E5E7EB;
+  --border-light:       #F0F0F0;
+  --table-header-bg:    #FAFBFA;
+
+  --green-soft:         #E8F5F0;
+  --red-soft:           #FEF2F2;
+  --yellow-soft:        #FFFBEB;
+  --green-border:       rgba(8, 121, 107, 0.22);
+  --red-border:         rgba(164, 59, 48, 0.22);
+  --yellow-border:      rgba(139, 105, 20, 0.22);
+
+  --text-primary:       #3F2F33;
+  --text-secondary:     #6E6E73;
+  --text-muted:         #898989;
+
+  --radius:             14px;
+  --radius-sm:          8px;
+  --radius-badge:       12px;
+  --radius-btn:         6px;
+
+  --shadow:             0 2px 16px rgba(63, 47, 51, 0.08), 0 1px 4px rgba(63, 47, 51, 0.04);
+  --shadow-lg:          0 8px 40px rgba(63, 47, 51, 0.12), 0 2px 8px rgba(63, 47, 51, 0.06);
+
+  --font-sans:          "Noto Sans TC", Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  --font-mono:          "SF Mono", "Fira Code", Menlo, monospace;
+}
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+html, body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.65;
+  font-size: 16px;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+a { color: var(--brand-green-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* ── Top Nav ── */
+.navbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.navbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px; gap: 16px;
+}
+.brand-logo { display: flex; align-items: center; gap: 10px; }
+.brand-dot  { width: 11px; height: 11px; border-radius: 50%; background: var(--brand-green); flex-shrink: 0; }
+.brand-name { font-size: 0.95rem; font-weight: 700; color: var(--brand-green-dark); letter-spacing: 0.01em; }
+.nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.88rem; }
+.nav-links a:not(.btn) { color: var(--text-secondary); font-weight: 500; }
+.nav-links a:not(.btn):hover { color: var(--brand-green-dark); text-decoration: none; }
+.nav-mobile-cta { display: none !important; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: var(--radius-btn); font-weight: 600; cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+  text-decoration: none !important; border: none; font-family: inherit;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--brand-green-dark); color: #FFFFFF !important; padding: 11px 22px; font-size: 0.95rem; }
+.btn-primary:hover { background: #055C4F; color: #FFFFFF !important; }
+.btn-secondary { background: var(--surface); color: var(--text-primary); border: 1px solid var(--border); padding: 11px 20px; font-size: 0.95rem; }
+.btn-secondary:hover { background: var(--green-soft); border-color: var(--green-border); color: var(--brand-green-dark); }
+.btn-sm { padding: 7px 14px; font-size: 0.84rem; }
+
+/* ── Badges & Dividers ── */
+.tag {
+  display: inline-flex; align-items: center;
+  padding: 3px 11px; border-radius: var(--radius-badge);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em;
+}
+.tag-green  { background: var(--green-soft);  color: var(--brand-green-dark); border: 1px solid var(--green-border); }
+.tag-red    { background: var(--red-soft);    color: var(--brand-red);        border: 1px solid var(--red-border); }
+.tag-yellow { background: var(--yellow-soft); color: var(--brand-yellow);     border: 1px solid var(--yellow-border); }
+.tag-gray   { background: var(--surface-2);   color: var(--text-secondary);   border: 1px solid var(--border); }
+
+.divider { width: 44px; height: 3px; background: var(--brand-green); border-radius: 2px; margin: 14px 0; }
+
+/* ── Hero ── */
+.hero { padding: 56px 0 40px; }
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--brand-green);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 44px 40px;
+}
+.hero h1 {
+  font-size: 2.2rem; line-height: 1.3; font-weight: 800;
+  letter-spacing: -0.02em; margin: 14px 0 16px; color: var(--text-primary);
+}
+.hero .lead {
+  font-size: 1.05rem; color: var(--text-secondary); max-width: 780px; margin-bottom: 24px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+
+.stat-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  padding-top: 24px; border-top: 1px solid var(--border-light);
+}
+.stat-item {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px 16px;
+}
+.stat-num { font-size: 1.55rem; font-weight: 800; color: var(--brand-green-dark); line-height: 1.2; }
+.stat-lbl { font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px; }
+
+/* ── Sections & Cards ── */
+section { padding: 36px 0; }
+.section-head { margin-bottom: 22px; }
+.section-head h2 { font-size: 1.55rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px; }
+.section-head p { font-size: 0.95rem; color: var(--text-secondary); max-width: 760px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 26px;
+}
+.card-accent { border-top: 3px solid var(--brand-green); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+.box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 16px 18px;
+}
+.box-green  { background: var(--green-soft);  border-color: var(--green-border);  border-left: 3px solid var(--brand-green); }
+.box-red    { background: var(--red-soft);    border-color: var(--red-border);    border-left: 3px solid var(--brand-red); }
+.box-yellow { background: var(--yellow-soft); border-color: var(--yellow-border); border-left: 3px solid var(--brand-yellow); }
+.box h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 6px; }
+.box-green h3  { color: var(--brand-green-dark); }
+.box-red h3    { color: var(--brand-red); }
+.box-yellow h3 { color: var(--brand-yellow); }
+.box p { font-size: 0.87rem; color: var(--text-secondary); margin: 0; }
+
+/* ── Lists ── */
+.check-list { list-style: none; padding: 0; margin: 12px 0; }
+.check-list li {
+  position: relative; padding-left: 22px; margin-bottom: 8px;
+  font-size: 0.88rem; color: var(--text-secondary);
+}
+.check-list li::before {
+  content: "✓"; position: absolute; left: 0; top: 0;
+  color: var(--brand-green-dark); font-weight: 800;
+}
+
+/* ── Table ── */
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.compare-table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 0.88rem; }
+.mobile-scroll-hint { display: none; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 6px; }
+.compare-table th {
+  text-align: left; padding: 10px 12px;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--text-muted); border-bottom: 2px solid var(--border);
+  background: var(--table-header-bg);
+}
+.compare-table td {
+  padding: 12px; border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary); vertical-align: top;
+}
+.compare-table tbody tr:last-child td { border-bottom: none; }
+.compare-table tbody tr:hover td { background: var(--green-soft); }
+
+/* ── Pricing Cards ── */
+.price-card {
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 24px 22px; position: relative;
+}
+.price-card.featured {
+  border: 2px solid var(--brand-green);
+  box-shadow: var(--shadow-lg);
+}
+.price-badge {
+  position: absolute; top: -12px; right: 18px;
+  background: var(--brand-green-dark); color: #FFFFFF;
+  font-size: 0.72rem; font-weight: 700; padding: 3px 12px; border-radius: 12px;
+}
+.price-title { font-size: 1.08rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; }
+.price-sub { font-size: 0.8rem; color: var(--text-muted); min-height: 36px; }
+.price-amount {
+  font-size: 1.9rem; font-weight: 800; color: var(--brand-green-dark);
+  margin: 14px 0 4px; letter-spacing: -0.02em;
+}
+.price-unit { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px; }
+
+/* ── Steps ── */
+.step-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 18px;
+}
+.step-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--brand-green); color: #FFFFFF;
+  font-size: 0.8rem; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: 10px;
+}
+.step-card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 6px; }
+.step-card p { font-size: 0.85rem; color: var(--text-secondary); margin: 0; }
+
+/* ── Code ── */
+code, pre { font-family: var(--font-mono); font-size: 0.82rem; }
+code { background: var(--surface-2); padding: 1px 6px; border-radius: 4px; color: var(--text-primary); border: 1px solid var(--border); overflow-wrap: anywhere; }
+pre {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px 16px; overflow-x: auto;
+  color: var(--text-primary); line-height: 1.6;
+}
+
+/* ── Order Helper Form ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.field label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-primary); margin-bottom: 5px; }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-btn); font-family: inherit; font-size: 0.9rem;
+  color: var(--text-primary); background: var(--surface);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--brand-green);
+}
+
+/* ── FAQ ── */
+details.faq-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px 18px; margin-bottom: 10px;
+}
+details.faq-item summary {
+  cursor: pointer; font-weight: 700; font-size: 0.95rem; color: var(--text-primary);
+  list-style: none; display: flex; justify-content: space-between; align-items: center;
+}
+details.faq-item summary::after { content: "+"; font-size: 1.15rem; color: var(--brand-green-dark); font-weight: 700; }
+details.faq-item[open] summary::after { content: "−"; }
+details.faq-item p { margin-top: 10px; font-size: 0.88rem; color: var(--text-secondary); }
+
+/* ── Floating Mobile/Desktop CTA ── */
+.float-cta {
+  position: fixed; right: 18px; bottom: 18px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--brand-green-dark); color: #FFFFFF !important;
+  padding: 11px 18px; border-radius: 999px;
+  font-size: 0.88rem; font-weight: 700;
+  box-shadow: 0 6px 24px rgba(6, 112, 96, 0.34);
+  text-decoration: none !important;
+  transition: transform 0.14s ease, background 0.15s ease;
+}
+.float-cta:hover { background: #055C4F; transform: translateY(-2px); }
+
+/* ── Footer ── */
+footer {
+  margin-top: 40px; padding: 32px 0 48px;
+  border-top: 1px solid var(--border); background: var(--surface);
+  font-size: 0.84rem; color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  body { padding-bottom: 68px; font-size: 15px; }
+  .container { padding: 0 14px; }
+  .nav-links { display: none; }
+  .nav-mobile-cta { display: inline-flex !important; }
+  .brand-name { font-size: 0.86rem; }
+  .hero { padding: 24px 0 20px; }
+  .hero-card { padding: 22px 16px; }
+  .hero h1 { font-size: 1.42rem; line-height: 1.38; }
+  .hero .lead { font-size: 0.94rem; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; text-align: center; }
+  .stat-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-item { padding: 12px; }
+  .stat-num { font-size: 1.25rem; }
+  .card { padding: 18px 14px; }
+  .section-head h2 { font-size: 1.3rem; }
+  .grid-2, .grid-3, .grid-4, .form-grid { grid-template-columns: 1fr; }
+  .mobile-scroll-hint { display: block; }
+  .float-cta { right: 12px; bottom: 14px; padding: 9px 15px; font-size: 0.82rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <div class="brand-logo">
+      <div class="brand-dot"></div>
+      <span class="brand-name">idanBean 艾即思科技 · 雲端合規工具</span>
+    </div>
+    <div class="nav-links">
+      <a href="#fit">適用對象</a>
+      <a href="#why">費用防雷</a>
+      <a href="#security">權限安全</a>
+      <a href="#sample">互動範例</a>
+      <a href="#pricing">方案定價</a>
+      <a href="#order">採買聯絡</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://line.me/R/ti/p/@355qzrjx" target="_blank" rel="noopener" class="btn btn-primary btn-sm">加入官方 LINE</a>
+    </div>
+    <a href="https://line.me/R/ti/p/@355qzrjx" target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-mobile-cta">💬 官方 LINE</a>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-card">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="tag tag-green">對齊國家資安院 TWGCB-05-001 正式版 v1.0</span>
+        <span class="tag tag-gray">買斷授權 · 免綁長期顧問約</span>
+        <span class="tag tag-yellow">零資料讀取（不含 s3:GetObject）</span>
+        <span class="tag tag-green">支援 5 大 AI 工具開箱陪跑（Kiro / Claude Code / Cursor / Antigravity / Codex）</span>
+      </div>
+      <h1>60 秒完成 AWS 基礎環境 57 項政府組態基準體檢，直接產出稽核佐證報告</h1>
+      <p class="lead">
+        面對 119 頁資安院規範與 163 頁純手動 CLI 實作手冊，不必再花 1–2 週人工逐項檢查截圖。<br>
+        idanBean 將 <strong>TWGCB-05-001 全 57 項</strong> 封裝成「零第三方依賴、純組態唯讀」掃描與分級修復套件——無論是<strong>醫院／公部門稽核交付、SI 承商驗收，或企業防帳號被盜與回覆大客戶資安問卷</strong>，一鍵看清現況與 AWS 月費影響。
+      </p>
+      <div class="hero-actions">
+        <a href="https://line.me/R/ti/p/@355qzrjx" target="_blank" rel="noopener" class="btn btn-primary">💬 加官方 LINE 諮詢 / 免費領 57 項月費避雷表</a>
+        <a href="./demo-report.html" target="_blank" class="btn btn-secondary">🔎 親手試玩 57 項互動範例報告</a>
+        <a href="#pricing" class="btn btn-secondary">查看買斷方案與價格</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-item">
+          <div class="stat-num">57 項</div>
+          <div class="stat-lbl">完整對齊資安院正式版 <code>1150626</code> 與實作文件 <code>1150930</code></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">33 項 NT$0</div>
+          <div class="stat-lbl">逾半控制項完全不增加 AWS 月費，優先堵死高風險漏洞</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">60–90 秒</div>
+          <div class="stat-lbl">自動跨全區平行唯讀掃描，同步輸出 HTML＋Excel 查檢表</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">0 筆資料</div>
+          <div class="stat-lbl">純組態 Metadata 唯讀，IAM 層級鎖死絕不讀取 S3 檔案或個資</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ── Who Is This For (3-Second Fit Check) ── -->
+<section id="fit">
+  <div class="container">
+    <div class="section-head">
+      <h2>3 秒對號入座：這套工具最適合哪 4 類團隊？</h2>
+      <p>不需要先懂複雜的 AWS 術語——只要您符合以下任一情境，這套買斷套件就能幫您省下 1～2 週工時與數萬元冤枉月費：</p>
+    </div>
+    <div class="grid-4">
+      <div class="step-card">
+        <span class="tag tag-red" style="margin-bottom:8px">剛需最急</span>
+        <h3>政府標案／醫院委外 SI 承商</h3>
+        <p>標案驗收條款寫死須符合 TWGCB-05-001，離結案只剩 1–2 週，需要立刻產出標準 HTML＋Excel 稽核佐證並加速完修請款。</p>
+      </div>
+      <div class="step-card">
+        <span class="tag tag-green" style="margin-bottom:8px">零外部授權</span>
+        <h3>醫院資訊室／公部門資安窗口</h3>
+        <p>院內嚴禁把 AWS 帳密或跨帳號權限給外部廠商，但內部人手不熟 CLI——需要「零代掃、自握鍵盤」的圖文手冊或線上陪跑。</p>
+      </div>
+      <div class="step-card">
+        <span class="tag tag-yellow" style="margin-bottom:8px">防盜帳＋省錢</span>
+        <h3>SaaS／電商／新創 CTO 與 DevOps</h3>
+        <p>收到大客戶供應商資安問卷、準備 ISO 27001 / SOC 2，或想先用 33 項免費防護擋下帳號被盜挖礦風險、又不踩帳單黑洞。</p>
+      </div>
+      <div class="step-card">
+        <span class="tag tag-gray" style="margin-bottom:8px">多租戶隔離</span>
+        <h3>AWS 代理商／MSP／資安顧問</h3>
+        <p>手上管理多家客戶帳號，需要標準化「一案一授權」交付工具與合作夥伴多租戶隔離規範，讓工程師半天內高水準結案。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Pain Points & Cost/Benefit ── -->
+<section id="why">
+  <div class="container">
+    <div class="section-head">
+      <h2>為什麼醫院、SI 承商與企業不該靠人工硬做？</h2>
+      <p>國家資通安全研究院已正式發布 AWS 基礎環境 GCB（TWGCB-05-001），但官方專區目前僅提供 163 頁純手動 CLI 截圖教學，尚未提供自動化盤點或部署工具。</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:20px">
+      <div class="box box-red">
+        <h3>痛點 1｜手工查 57 項跨 17+ 區耗時易漏</h3>
+        <p>多數帳號預設啟用 17–19 個 AWS Region，人工逐區檢查 Access Analyzer、EBS 預設加密、預設安全群組、Config 與 15 項 CloudWatch 告警，光整理查檢佐證表就耗掉數天工時。</p>
+      </div>
+      <div class="box box-yellow">
+        <h3>痛點 2｜照官方硬開容易踩中帳單黑洞</h3>
+        <p>未經優化直接全區開啟 AWS Config、全桶開啟 S3 Data Events 或測試機開啟 RDS Multi-AZ，中型帳號每月可能無故多燒 NT$10,000～60,000 雲端費用。</p>
+      </div>
+      <div class="box box-green">
+        <h3>解法｜三段式成本分級，先免錢補洞再合規</h3>
+        <p>我們的報告自動將 57 項依 AWS 月費與風險分成 L1～L4 四級，先用 33 項免費防護擋下 80% 帳號被盜與資料外洩風險，再依預算與稽核需求精準導入監控與合規。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px">57 項控制項之「AWS 月費 × 企業商業效益」透明對照</h3>
+      <div class="mobile-scroll-hint">← 手機可左右滑動查看完整費用表格 →</div>
+      <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="width:170px">分級模組</th>
+            <th style="width:90px">項數</th>
+            <th style="width:190px">預估新增 AWS 月費</th>
+            <th>實務帶來的好處（即使非政府單位也適用）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-green">L1 零成本防爆雷</span></td>
+            <td><strong>33 項</strong></td>
+            <td><strong>+NT$0 / 月</strong></td>
+            <td>消除 Root 金鑰、強制 MFA、強化密碼原則、輪換陳年長期金鑰、封鎖 S3/RDS 公開存取與裸奔 SSH/RDP/445、全區 EBS 預設加密、EC2 IMDSv2 防憑證竊取。</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-green">L2 基礎日誌監控</span></td>
+            <td><strong>19 項</strong></td>
+            <td><strong>約 +NT$150～650 / 月</strong></td>
+            <td>建立 CloudTrail KMS 加密＋15 項即時入侵告警（未授權 API、無 MFA 登入、Root 活動、IAM/SG/VPC 遭竄改 5 分鐘內通知）＋VPC Flow Logs（僅錄 REJECT 省錢）。</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-yellow">L3 合規持續巡檢</span></td>
+            <td><strong>4 項</strong></td>
+            <td>小型約 +NT$650～2,000<br>中型約 +NT$4,200+</td>
+            <td>AWS Config + Security Hub（CIS / FSBP 標準）24/7 自動防組態漂移；針對敏感 S3 開啟版本控制與物件日誌（內建省錢參數，避開帳單暴衝）。</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-gray">L4 高可用資料庫</span></td>
+            <td><strong>1 項</strong></td>
+            <td>正式機 RDS 費用 ×2</td>
+            <td>正式環境 RDS Multi-AZ 自動容錯不中斷；非正式開發／測試機提供標準「例外管理申請範本」協助合理排除，不花冤枉錢。</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box" style="margin-top:14px">
+        <h3>誠實邊界聲明（合規 ≠ 絕對防駭）</h3>
+        <p>TWGCB-05-001 為「AWS 基礎環境安全組態底線」，本產品承諾協助貴單位<strong>快速完成 57 項盤點、降低常見低級組態風險並產出標準稽核佐證文件</strong>；應用程式漏洞、員工釣魚或 DDoS 仍須搭配 WAF 與應用層安全防護。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Security & Zero-Credential Delivery ── -->
+<section id="security">
+  <div class="container">
+    <div class="section-head">
+      <h2>專為醫院與企業資安審查設計：零資料讀取、不交帳密、不要求跨帳號授權</h2>
+      <p>我們完全理解企業無法將正式 AWS 憑證外流，也<strong>不作任何外部代掃、絕不要求您開啟跨帳號權限給我們連入</strong>。第一步「唯讀體檢」提供兩種 100% 由貴單位主導的安全作業模式，皆嚴格套用 <strong>34 條純組態 Metadata 唯讀權限（絕不含 <code>s3:GetObject</code> 或任何寫入權限）</strong>。</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-accent">
+        <span class="tag tag-green" style="margin-bottom:10px">作業方式 A · 客戶自助買斷（零憑證外流）</span>
+        <h3 style="margin-bottom:8px">於 AWS CloudShell 或客戶本機離線執行</h3>
+        <ul class="check-list">
+          <li><strong>免裝環境、免開長期 Key</strong>：直接上傳至 AWS Console 免費內建的 CloudShell 執行（已預裝 Python 3 + AWS CLI v2），內附 <strong>9 頁實拍按圖操作手冊 PDF</strong>。</li>
+          <li><strong>純文字可審查原始碼</strong>：零第三方套件依賴，完全無對外 HTTP / Socket 連線程式碼，資安團隊 2 分鐘即可完成原始碼稽核。</li>
+          <li><strong>附 34 條最小唯讀 Policy JSON 與防呆腳本</strong>：強制降權至最小唯讀角色執行，絕不下載 S3 檔案或讀取資料庫，掃完一鍵刪除零殘留。</li>
+          <li><strong>一客一包專屬授權與 SHA256 校驗</strong>：內附正版 <code>LICENSE.txt</code> 與校驗碼，產出報告全程留在貴單位環境。</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent">
+        <span class="tag tag-yellow" style="margin-bottom:10px">作業方式 B · 專人線上陪跑體檢（零跨帳號授權）</span>
+        <h3 style="margin-bottom:8px">全程由貴單位自握鍵盤，架構師線上一步步引導並當場解讀</h3>
+        <ul class="check-list">
+          <li><strong>絕不代掃、絕不要求跨帳號存取</strong>：艾即思一秒鐘都不連入您的 AWS 帳號，完全免除開啟外部跨帳號權限的資安疑慮與內部簽核阻力。</li>
+          <li><strong>不熟 AWS 也能 10 分鐘一次成功</strong>：透過 Google Meet / Teams 螢幕分享，由我們口頭引導您親手建立臨時唯讀角色 → 降權掃描 → 下載報告。</li>
+          <li><strong>當面確認刪除臨時角色（零殘留）</strong>：報告下載完畢後，線上陪您立即執行刪除指令，親眼確認臨時角色已徹底清除。</li>
+          <li><strong>報告出爐立刻進行 30 分鐘重點解讀</strong>：現場為您標出最急迫且免費（NT$0）可先補齊的高風險漏洞，以及各階段 AWS 月費試算。</li>
+        </ul>
+      </div>
+      <div class="box box-green" style="margin-top:16px">
+        <h3>✨ 獨家加值體驗：純 AWS CloudShell 與「5 大 AI 工具開箱陪跑」雙軌支援</h3>
+        <p>方案 3 全配包除了完整 16 張截圖圖文手冊與 57 項操作手冊（HTML/PDF）外，更原生內建 <code>.kiro/</code>、<code>AGENTS.md</code>、<code>CLAUDE.md</code> 與 <code>.cursor/rules/</code> 客戶專用陪跑引導——無論您的團隊使用 <strong>Kiro、Antigravity、Claude Code、OpenAI Codex 或 Cursor</strong>，解壓打開資料夾 AI 就會自動先為您判定 <strong>4 大帳號型態（獨立單帳／企業 Org／Control Tower／合作夥伴多租戶）</strong>，並嚴格遵守「<code>--check</code> 診斷 → <code>--dry-run</code> 預覽 → 經您確認才 <code>--apply</code> → 刪臨時角色」安全紅線！</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Live Report Preview ── -->
+<section id="sample">
+  <div class="container">
+    <div class="section-head">
+      <h2>實戰成效與報告預覽：從滿江紅到 100% 實質合規</h2>
+      <p>以下為實際於真實 AWS 管理帳號與組織成員帳號實測驗證之脫敏前後對比（單一獨立 HTML 互動報告 ＋ Excel 查檢總表 <code>.csv</code> ＋ 結構化稽核日誌 <code>.jsonl</code>）：</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px">
+      <div class="box box-green">
+        <h3>真實脫敏實測案例 A｜企業組織管理帳號（19 個啟用區）</h3>
+        <p><strong>導入前：</strong>僅 19 項實質 PASS（存在 9 年失效殭屍 CloudTrail、長期未輪換金鑰、閒置 SSH 22 安全群組、0 條入侵告警）。<br><strong>導入後：</strong><strong>53 PASS ＋ 3 系統桶分級排除 ＋ 1 正式例外 = 57/57（100% 實質合規）</strong>，0 殘留臨時角色、0 有效長期金鑰、全區即時告警整合進 Security Hub CSPM！</p>
+      </div>
+      <div class="box box-green">
+        <h3>真實脫敏實測案例 B｜組織成員帳號（17 個啟用區）</h3>
+        <p><strong>導入前：</strong>15 PASS / <strong>42 FAIL</strong>（21 顆歷史未加密 S3 桶、13 顆舊 SSH SG、0 Config/FlowLogs/SecHub）。<br><strong>導入後：</strong>升級組織 Trail 先免費繼承 20 題，逐題完修至 <strong>38 PASS ＋ 17 組織集中監控 ＋ 1 零桶排除 ＋ 1 例外 = 57/57（100% 實質合規）</strong>，維持 0 新建 S3 桶！</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+        <div>
+          <strong style="font-size:1.02rem">互動式報告樣本預覽（100% 脫敏示範）</strong>
+          <span style="font-size:0.82rem;color:var(--text-muted);margin-left:8px">同步附帶 UTF-8 Excel 查檢總表 (<code>.csv</code>) 與完整證據 (<code>.json</code>)</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span class="tag tag-green">64 秒全 17 區完成 · 0 錯誤</span>
+          <a href="./demo-report.html" target="_blank" class="btn btn-primary btn-sm">🔎 開啟完整互動範例報告試玩 →</a>
+        </div>
+      </div>
+
+      <div class="mobile-scroll-hint">← 手機可左右滑動查看完整檢測欄位 →</div>
+      <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="width:165px">TWGCB-ID</th>
+            <th style="width:185px">控制項與分級</th>
+            <th style="width:105px">狀態</th>
+            <th>實測抓出的真實風險與具體處置建議</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>TWGCB-05-001-0002</code></td>
+            <td><strong>備用聯絡人資訊</strong><br><span class="tag tag-gray">L1-免費防護</span></td>
+            <td><span class="tag tag-red">FAIL 待改善</span></td>
+            <td>缺少 Security / Billing / Operations 三組備用聯絡人。<br><span style="color:var(--brand-green-dark)">建議：使用 <code>account:PutAlternateContact</code> 最小權限補齊。</span></td>
+          </tr>
+          <tr>
+            <td><code>TWGCB-05-001-0012</code></td>
+            <td><strong>IAM 金鑰定期更換</strong><br><span class="tag tag-gray">L1-免費防護</span></td>
+            <td><span class="tag tag-red">FAIL 待改善</span></td>
+            <td>偵測到長期有效存取金鑰超過 90 天未輪換（自動列出使用者名稱與未更換天數）。<br><span style="color:var(--brand-green-dark)">建議：建立新鑰切換或改用 SSO / IAM Role 消除長期金鑰。</span></td>
+          </tr>
+          <tr>
+            <td><code>TWGCB-05-001-0050</code></td>
+            <td><strong>Security Hub 啟用</strong><br><span class="tag tag-gray">L3-合規進階</span></td>
+            <td><span class="tag tag-yellow">WARN 需檢視</span></td>
+            <td>已啟用 Security Hub，但 <code>standards=[]</code>（尚未訂閱 CIS / AWS FSBP 標準，形同空殼未檢查）。</td>
+          </tr>
+          <tr>
+            <td><code>TWGCB-05-001-0054</code></td>
+            <td><strong>安全群組 IPv4 限制</strong><br><span class="tag tag-gray">L1-免費防護</span></td>
+            <td><span class="tag tag-red">FAIL 待改善</span></td>
+            <td>抓出跨區域歷史殘留的 <code>launch-wizard</code> 安全群組對 <code>0.0.0.0/0</code> 開放 TCP 22 (SSH)。<br><span style="color:var(--brand-green-dark)">建議：確認無 ENI 掛載後移除，或改用 SSM Session Manager。</span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <div class="box box-yellow" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+      <div>
+        <h3>🎁 還沒決定買哪一案？0 元先領《57 項 AWS 月費避雷速查表》！</h3>
+        <p>加入艾即思科技官方 LINE（<code>@355qzrjx</code>）傳送關鍵字 <strong>「費用表」</strong>，立即免費取得 57 項分級成本對照重點，或免費詢問專員您的 AWS 架構型態該如何規劃最省錢。</p>
+      </div>
+      <a href="https://line.me/R/ti/p/@355qzrjx" target="_blank" rel="noopener" class="btn btn-primary btn-sm">💬 加官方 LINE 免費領取</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Pricing ── -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <h2>透明買斷方案與定價</h2>
+      <p>全系列採買斷／單次透明計費，不綁長期顧問年約；均可開立三聯式統一編號發票與公司請款報價單。<strong>先做第一步體檢，30 天內升級全配包可全額折抵！</strong></p>
+    </div>
+
+    <div class="box" style="margin-bottom:18px">
+      <h3>🧭 3 秒決定買哪一案最快：</h3>
+      <p style="line-height:1.85">
+        • <strong>有工程師、想先花小錢 60 秒看現況</strong> → 選 <strong>方案 1（NT$2,490）</strong>（30 天內升級全額折抵）<br>
+        • <strong>不熟 AWS CLI、想專人螢幕分享帶跑＋重點解讀</strong> → 選 <strong>方案 2（NT$6,900）</strong>（30 天內升級全額折抵）<br>
+        • <strong>趕稽核／標案驗收、要一次完成 57 項修復＋AI 陪跑＋佐證交付</strong> → 直接選 <strong>方案 3（NT$28,000）最省時！</strong>
+      </p>
+    </div>
+
+    <div class="grid-4">
+      <!-- Plan 1 -->
+      <div class="price-card">
+        <div>
+          <span class="tag tag-gray" style="margin-bottom:10px">第一步 · 自助體檢</span>
+          <div class="price-title">唯讀體檢自助包</div>
+          <div class="price-sub">適合有工程師團隊、想在自己 CloudShell 快速盤點的公司</div>
+          <div class="price-amount">NT$2,490</div>
+          <div class="price-unit">單一公司買斷（未稅）／不限次數重跑</div>
+          <ul class="check-list">
+            <li>TWGCB-05-001 全 57 項唯讀掃描器（透明可審核原始碼）</li>
+            <li>34 條零資料讀取最小 IAM Policy 與臨時角色防呆腳本</li>
+            <li>精簡指南＋<strong>新手 9 頁實拍按圖操作手冊 PDF</strong></li>
+            <li>互動式 HTML 報告 + Excel 稽核查檢表 (.csv) + 4 級月費標註</li>
+            <li>專屬正版授權書與 1 年法規小版更新</li>
+          </ul>
+        </div>
+        <button class="btn btn-secondary" style="width:100%;margin-top:14px" onclick="selectPlan('方案 1｜唯讀體檢自助包（NT$2,490 買斷）')">選擇此方案</button>
+      </div>
+
+      <!-- Plan 2 -->
+      <div class="price-card">
+        <div>
+          <span class="tag tag-yellow" style="margin-bottom:10px">第一步 · 專人線上陪跑</span>
+          <div class="price-title">專人線上陪跑體檢</div>
+          <div class="price-sub">適合不熟 AWS 操作、希望由專人線上引導且不開任何外部權限的醫院與企業</div>
+          <div class="price-amount">NT$6,900</div>
+          <div class="price-unit">單一 AWS 帳號單次（未稅）</div>
+          <ul class="check-list">
+            <li><strong>零跨帳號授權、絕不代掃</strong>：全程由貴單位自握鍵盤操作，我們不連入您的 AWS</li>
+            <li>包含「唯讀體檢自助包」全部內容（專屬授權版＋9 頁圖文手冊）</li>
+            <li>架構師螢幕分享逐步引導：建臨時唯讀角色 → 降權掃描 → 當場刪除零殘留</li>
+            <li>掃描完成即刻進行 <strong>30 分鐘線上重點解讀與 AWS 月費試算說明</strong></li>
+            <li><strong>30 天內升級「全配包」可全額折抵 NT$6,900</strong></li>
+          </ul>
+        </div>
+        <button class="btn btn-secondary" style="width:100%;margin-top:14px" onclick="selectPlan('方案 2｜專人線上陪跑體檢＋重點解讀（NT$6,900 / 帳號）')">選擇此方案</button>
+      </div>
+
+      <!-- Plan 3 Featured -->
+      <div class="price-card featured">
+        <div class="price-badge">主力推薦 · 一次落地</div>
+        <div>
+          <span class="tag tag-green" style="margin-bottom:10px">完整閉環 · 體檢＋修復</span>
+          <div class="price-title">自助修復＋稽核全配包</div>
+          <div class="price-sub">涵蓋盤點、省錢防呆部署、前後佐證與例外管理公文範本</div>
+          <div class="price-amount">NT$28,000</div>
+          <div class="price-unit">單一組織買斷（未稅）</div>
+          <ul class="check-list">
+            <li>包含「唯讀體檢自助包」全部內容（含 9 頁實拍圖文手冊 PDF）</li>
+            <li><strong>全 57 項分級防呆修復引擎</strong>（<code>fix_twgcb.py</code>：純 Python 3 零外連，全支援 <code>--check</code> / <code>--dry-run</code> / <code>--apply</code> 自動回測）</li>
+            <li>L1 / L2 最小寫入 IAM Policy JSON ＋ 臨時角色／常駐服務角色一鍵腳本</li>
+            <li><strong>全 57 項實戰操作手冊 v1.5（HTML＋PDF）</strong>：涵蓋獨立帳／企業 Org／Control Tower／<strong>合作夥伴多租戶隔離專章</strong></li>
+            <li>內建 JSONL 結構化審計日誌、<code>--triage</code> 告警去重反查與選配 Security Hub 戰情室模組</li>
+            <li><strong>5 大 AI 工具開箱陪跑引導</strong>（Kiro / Antigravity / Claude Code / OpenAI Codex / Cursor）</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="selectPlan('方案 3｜自助修復＋稽核交付全配包（NT$28,000 買斷）')">立即採購此方案</button>
+      </div>
+
+      <!-- Plan 4 -->
+      <div class="price-card">
+        <div>
+          <span class="tag tag-gray" style="margin-bottom:10px">SI / 醫療廠商 / 資安顧問</span>
+          <div class="price-title">合作夥伴專案授權</div>
+          <div class="price-sub">適合承接醫院、政府標案或企業雲端整合之 SI 與顧問夥伴</div>
+          <div class="price-amount">專案洽談</div>
+          <div class="price-unit">採「一案一授權」經銷批發／聯合交付制</div>
+          <ul class="check-list">
+            <li>包含「自助修復＋稽核全配包」完整技術交付工具</li>
+            <li><strong>一案一專屬授權</strong>：為每個終端客戶獨立核發 <code>LICENSE.txt</code> 與報告證明</li>
+            <li>享合作夥伴經銷批發價與架構師後盾支援</li>
+            <li>支援報告聯名標示（保留 <code>Powered by idanBean</code> 技術背書）</li>
+            <li>含法規修訂更新與 60 分鐘合作團隊線上導入交接</li>
+          </ul>
+        </div>
+        <button class="btn btn-secondary" style="width:100%;margin-top:14px" onclick="selectPlan('合作夥伴方案｜SI 經銷／一案一授權專案洽談')">洽談合作夥伴方案</button>
+      </div>
+    </div>
+
+    <div class="box box-green" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div>
+        <h3>選配加值｜架構師「螢幕分享」線上健檢與修復審查 — NT$10,000 / 次</h3>
+        <p>環境複雜怕改壞線上服務？全程由貴單位自握鍵盤（Zero-Credential），架構師線上陪同 90 分鐘逐項確認例外項目與 <code>--dry-run</code> 計畫後再安心套用。</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="selectPlan('選配加購｜架構師螢幕分享線上審查（NT$10,000 / 次）')">加入詢問</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── Purchase & Bank Transfer Flow ── -->
+<section id="order">
+  <div class="container">
+    <div class="section-head">
+      <h2>採買與請款交付流程（報價回簽 → 匯款核帳 → 開票交付）</h2>
+      <p>無須綁定信用卡自動扣款，全面支援台灣企業預付匯款、醫院／公部門憑 PO 請款報價單與三聯式統一編號電子發票。</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:22px">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>索取正式報價單</h3>
+        <p>透過 <strong>艾即思官方 LINE（<code>@355qzrjx</code>）</strong> 或 Email 告知方案與帳號型態，專員 1 個工作天內寄出含公司大小章之正式報價單 PDF。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>回簽報價單與匯款</h3>
+        <p>貴單位用印／簽名回傳確認訂單後依專戶匯款並告知帳號後五碼（<strong>醫院／公部門／大企業</strong>憑用印回簽或正式 PO，可先開立三聯式發票供內部請款）。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>核帳開票與安全交付</h3>
+        <p>確認銀行實收入帳後 <strong>1 個工作天內</strong>，寄出三聯式統一編號電子發票與專屬授權浮水印 ZIP（附 <code>SHA256SUMS.txt</code> 與 <code>LICENSE.txt</code>）。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>驗收開箱與 1 年更新</h3>
+        <p>驗收 SHA256 後即可於 CloudShell 或 5 大 AI 工具開箱陪跑；遇任何執行問題截圖傳官方 LINE / Email 由專人協助排障，並享 1 年小版更新！</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Contact & Bank Info -->
+      <div class="card card-accent">
+        <h3 style="margin-bottom:10px">官方客服窗口與售後保證</h3>
+        <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:14px">
+          服務時間：週一至週五 09:30 – 18:00（國定假日除外，急件可先於官方 LINE 留言）
+        </p>
+        <div class="box box-green" style="margin-bottom:12px">
+          <h3>艾即思科技官方採購與技術客服</h3>
+          <p style="line-height:2">
+            <strong>公司名稱：</strong>艾即思科技股份有限公司（idanBean Technology Co., Ltd.）<br>
+            <strong>官方 LINE 帳號：</strong><code>@355qzrjx</code>
+            <a href="https://line.me/R/ti/p/@355qzrjx" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="padding:3px 10px;font-size:0.76rem;margin-left:6px">一鍵加官方 LINE</a>
+            <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 10px;font-size:0.76rem;margin-left:4px" onclick="copyLineId()">複製 ID</button>
+            <span id="line-copy-status" style="font-size:0.78rem;color:var(--brand-green-dark);margin-left:4px"></span><br>
+            <strong>技術與方案諮詢：</strong><a href="mailto:lormann_chen@idanbean.io"><code>lormann_chen@idanbean.io</code></a><br>
+            <strong>報價與請款窗口（陳小姐）：</strong><a href="mailto:serena_chen@idanbean.io"><code>serena_chen@idanbean.io</code></a>
+          </p>
+        </div>
+        <div class="box box-yellow" style="margin-bottom:12px">
+          <h3>報價單、請款開票與數位交付說明</h3>
+          <p style="line-height:1.78">
+            <strong>• 一般企業（標準預付）：</strong>報價單回簽 → 匯款回報後五碼 → 確認實收後 1 工作天內同步開立三聯式電子發票並交付專屬授權包。<br>
+            <strong>• 醫院／公部門／大企業（憑票請款）：</strong>憑用印回簽報價單或正式採購單（PO），可先開立三聯式發票供內部請款，並於入帳後 1 工作天內交付專屬授權包（表列售價為未稅價，另計 5% 營業稅）。<br>
+            <strong>• 數位授權商品聲明：</strong>交付包屬依客戶統編客製浮水印之純原始碼軟體，一經寄出專屬下載連結恕不退換（享 1 年工具異常修正與更新保障）。
+          </p>
+        </div>
+        <div class="box">
+          <h3>售後排除與升級權益承諾</h3>
+          <p style="line-height:1.75">
+            • <strong>執行遇錯專人排障</strong>：掃描或修復遇權限／環境錯誤，截圖傳官方 LINE（<code>@355qzrjx</code>）或寄信即可獲得排查指引。<br>
+            • <strong>30 天無痛升級全額折抵</strong>：先買方案 1（NT$2,490）或方案 2（NT$6,900），30 天內升級方案 3 可 100% 全額折抵。<br>
+            • <strong>1 年標準更新保障</strong>：TWGCB-05-001 小版修正或 AWS CLI 介面異動免費提供更新版下載。
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Inquiry Generator -->
+      <div class="card">
+        <h3 style="margin-bottom:8px">快速產生「客服訂購／索取報價單」訊息</h3>
+        <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:14px">
+          填寫下方欄位即可一鍵複製完整詢價資訊貼給官方 LINE（<code>@355qzrjx</code>），或直接寄送至 <code>lormann_chen@idanbean.io</code>：
+        </p>
+        <div class="form-grid">
+          <div class="field" style="grid-column:1 / -1">
+            <label for="f-plan">欲購買／詢問方案</label>
+            <select id="f-plan" onchange="updateMessage()">
+              <option>方案 1｜唯讀體檢自助包（NT$2,490 買斷）</option>
+              <option>方案 2｜專人線上陪跑體檢＋重點解讀（NT$6,900 / 帳號）</option>
+              <option selected>方案 3｜自助修復＋稽核交付全配包（NT$28,000 買斷）</option>
+              <option>合作夥伴方案｜SI 經銷／一案一授權專案洽談</option>
+              <option>選配加購｜架構師螢幕分享線上審查（NT$10,000 / 次）</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:1 / -1">
+            <label for="f-arch">目前 AWS 帳號架構型態（協助客服提供精準導入建議）</label>
+            <select id="f-arch" onchange="updateMessage()">
+              <option>獨立單帳號 / 同公司內部 AWS Organizations</option>
+              <option>大企業 AWS Control Tower 環境</option>
+              <option>合作夥伴 / SI / MSP 多租戶組織（幫客戶專案導入）</option>
+              <option>掛在代理商 / 經銷商底下的獨立客戶帳號</option>
+              <option>尚未確定（歡迎客服協助判斷）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-company">單位／公司名稱</label>
+            <input id="f-company" type="text" placeholder="例：〇〇醫院資訊室 / 〇〇科技" oninput="updateMessage()">
+          </div>
+          <div class="field">
+            <label for="f-taxid">統一編號（報帳用，選填）</label>
+            <input id="f-taxid" type="text" placeholder="8 位數統編" oninput="updateMessage()">
+          </div>
+          <div class="field">
+            <label for="f-contact">聯絡人姓名</label>
+            <input id="f-contact" type="text" placeholder="您的稱呼" oninput="updateMessage()">
+          </div>
+          <div class="field">
+            <label for="f-email">聯絡 Email / 電話</label>
+            <input id="f-email" type="text" placeholder="name@company.com" oninput="updateMessage()">
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:12px">
+          <label for="f-preview">訊息預覽</label>
+          <textarea id="f-preview" rows="6" readonly style="background:var(--surface-2);font-family:var(--font-mono);font-size:0.8rem"></textarea>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary btn-sm" onclick="copyInquiry()">一鍵複製訊息（貼給官方 LINE：@355qzrjx）</button>
+          <a href="https://line.me/R/ti/p/@355qzrjx" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">開啟官方 LINE 貼上</a>
+          <a id="mailto-btn" href="#" class="btn btn-secondary btn-sm">用 Email 寄給專員</a>
+          <span id="copy-status" style="font-size:0.82rem;color:var(--brand-green-dark);align-self:center"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Trust & About idanBean ── -->
+<section id="about">
+  <div class="container">
+    <div class="card card-accent">
+      <div class="section-head" style="margin-bottom:14px">
+        <h2>關於開發團隊：艾即思科技（idanBean Technology）</h2>
+        <p>這不是網路上拼湊的範本腳本，而是由深耕 AWS 雲端架構與資安實戰的台灣團隊，依據國家資通安全研究院公開標準 100% 獨立原創開發並逐條實機驗證的商業級合規套件。</p>
+      </div>
+      <div class="grid-3">
+        <div class="box">
+          <h3>台灣合法立案 · 正規企業採購</h3>
+          <p>艾即思科技股份有限公司正式開立三聯式統一編號電子發票與含公司大小章報價單，符合醫院、公部門與企業內部請款規範。</p>
+        </div>
+        <div class="box">
+          <h3>雙真實多區域帳號 100% 實彈驗證</h3>
+          <p>每一條掃描與修復邏輯皆於 17～19 區真實 AWS 管理帳號與組織成員帳號實機跑通，連 2026 Security Hub CSPM 新介面與 Config 整點雜訊地雷都已幫您踩完避開。</p>
+        </div>
+        <div class="box">
+          <h3>一對一技術專員直接對應</h3>
+          <p>非外包客服、非罐頭機器人——透過官方 LINE（<code>@355qzrjx</code>）或 Email 直接由懂 AWS 的技術專員協助排障與規劃，買完絕不變孤兒。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>常見問題 FAQ</h2>
+      <p>整理醫院資訊室、資安人員與企業採購最常提出的疑問。</p>
+    </div>
+
+    <details class="faq-item" open>
+      <summary>1. 唯讀掃描工具會讀到我們 S3 裡的檔案、病歷或資料庫內容嗎？</summary>
+      <p>絕對不會。我們提供的 <code>twgcb-audit-readonly-policy.json</code> 僅包含 34 條純組態 Metadata 查詢權限，<strong>完全不含 <code>s3:GetObject</code>、<code>dynamodb:GetItem</code> 或任何 Secrets／資料庫內容讀取權限</strong>，由 AWS IAM 原廠層級強制阻擋。</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>2. 自助版程式有沒有加密？怎麼確認它不會偷偷把資料傳出去？</summary>
+      <p>自助版為完全透明可審查的純 Python 3 標準庫原始碼（零第三方套件），不含任何 <code>urllib</code>、<code>requests</code> 或 <code>socket</code> 等對外連線程式，僅呼叫貴單位環境內的官方 AWS CLI。貴單位資安人員 2 分鐘內即可完成程式碼審閱與 SHA256 校驗。</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>3. 做完這 57 項後，我們的 AWS 每月帳單會暴增嗎？</summary>
+      <p>不會盲目暴增。57 項中高達 <strong>33 項（58%）完全免費（US$0/月）</strong>，另有 19 項監控與告警合計每月僅約 NT$150～650。我們會針對最容易超支的 AWS Config、S3 Data Events 與測試機 RDS Multi-AZ 提供省錢優化參數與例外管理範本，避免開錯設定產生冤枉月費。</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>4. 如果我們測試機做不到 RDS Multi-AZ，或管理員必須保留 Admin 權限，稽核過得了嗎？</summary>
+      <p>依國家資通安全研究院 GCB 例外管理原則，無法套用之項目可透過「例外管理申請表＋風險評估＋補償性控制措施」辦理。方案 3 與方案 4 皆內含標準例外管理說明範本，大幅減少撰寫稽核公文的時間。</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>5. 可以開公司統一編號發票與正式報價單嗎？</summary>
+      <p>可以。透過客服確認方案後，我們將提供含公司大小章之正式報價單供貴單位走請款流程，匯款完成後開立三聯式統一編號電子發票（表列售價為未稅價，須加計 5% 營業稅）。</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>6. 先買「唯讀體檢自助包」或「專人線上陪跑體檢」，之後想升級「全配包」可以折抵嗎？</summary>
+      <p>可以！購買方案 1（NT$2,490）或方案 2（NT$6,900）後 <strong>30 天內</strong>，升級購買方案 3（自助修復＋稽核全配包 NT$28,000），原體檢費用可<strong>全額折抵</strong>。</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>7. 授權範圍怎麼算？系統整合商（SI）或資安顧問可以拿來幫多個客戶稽核嗎？</summary>
+      <p>方案 1（NT$2,490）、方案 2（NT$6,900）與方案 3（NT$28,000）皆為<strong>單一法人實體（以發票統編為準）內部自用永久授權</strong>，出貨時每份交付包皆會專屬核發 <code>LICENSE.txt</code> 並於手冊與 HTML 報告頁尾印上貴單位正版授權證明（既可作為稽核工具合法來源佐證，亦不得轉散布予第三方）。若貴單位為 <strong>SI／MSP／資安顧問公司</strong>，需導入至終端客戶標案或專案交付，歡迎透過「<strong>合作夥伴專案授權</strong>」洽談<strong>一案一授權</strong>經銷批發價與聯名報告合作。</p>
+    </details>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px">
+    <div>
+      <div class="brand-logo" style="margin-bottom:6px">
+        <div class="brand-dot"></div>
+        <span class="brand-name">idanBean Technology Co., Ltd. · 艾即思科技股份有限公司</span>
+      </div>
+      <p style="margin:0;font-size:0.8rem;color:var(--text-muted)">
+        TWGCB-05-001 規範依據國家資通安全研究院公開標準 v1.0（115/06/26）製作；本套件為艾即思科技獨立開發之商業工具，與 AWS 及政府機關無官方隸屬關係。
+      </p>
+    </div>
+    <div style="font-size:0.8rem;color:var(--text-muted);text-align:right">
+      <div>版本：v1.1（官方 LINE 整合與互動範例版）</div>
+      <div>© 2026 idanBean Technology Co., Ltd. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://line.me/R/ti/p/@355qzrjx" target="_blank" rel="noopener" class="float-cta" aria-label="加入艾即思科技官方 LINE 諮詢">💬 官方 LINE 諮詢 / 索取報價</a>
+
+<script>
+const SERVICE_EMAIL = "lormann_chen@idanbean.io";
+const SERVICE_LINE_ID = "@355qzrjx";
+
+function buildMessage() {
+  const plan = document.getElementById("f-plan").value;
+  const arch = document.getElementById("f-arch").value;
+  const company = document.getElementById("f-company").value.trim() || "（未填）";
+  const taxid = document.getElementById("f-taxid").value.trim() || "（暫不需要 / 後補）";
+  const contact = document.getElementById("f-contact").value.trim() || "（未填）";
+  const email = document.getElementById("f-email").value.trim() || "（未填）";
+  return [
+    "您好，我想詢問／採購 TWGCB-05-001 AWS 合規體檢與修復套件：",
+    `- 欲選方案：${plan}`,
+    `- AWS 帳號型態：${arch}`,
+    `- 單位／公司名稱：${company}`,
+    `- 統一編號：${taxid}`,
+    `- 聯絡人：${contact}`,
+    `- 聯絡方式：${email}`,
+    "請協助提供正式報價單與匯款資訊，謝謝！"
+  ].join("\n");
+}
+
+function updateMessage() {
+  const msg = buildMessage();
+  document.getElementById("f-preview").value = msg;
+  const subj = encodeURIComponent("[詢價/訂購] TWGCB-05-001 AWS 合規體檢與修復套件");
+  const body = encodeURIComponent(msg);
+  document.getElementById("mailto-btn").href = `mailto:${SERVICE_EMAIL}?subject=${subj}&body=${body}`;
+}
+
+function selectPlan(planText) {
+  const sel = document.getElementById("f-plan");
+  for (let i = 0; i < sel.options.length; i++) {
+    if (sel.options[i].value === planText) {
+      sel.selectedIndex = i;
+      break;
+    }
+  }
+  updateMessage();
+  document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+}
+
+function copyLineId() {
+  const st = document.getElementById("line-copy-status");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(SERVICE_LINE_ID).then(() => {
+      st.textContent = "✓ 已複製 @355qzrjx";
+      setTimeout(() => { st.textContent = ""; }, 2500);
+    });
+  }
+}
+
+function copyInquiry() {
+  const text = document.getElementById("f-preview").value;
+  const status = document.getElementById("copy-status");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      status.textContent = "✓ 已複製！請點「開啟官方 LINE 貼上」傳送給 @355qzrjx";
+      setTimeout(() => { status.textContent = ""; }, 3500);
+    }).catch(() => fallbackCopy(text, status));
+  } else {
+    fallbackCopy(text, status);
+  }
+}
+
+function fallbackCopy(text, status) {
+  const ta = document.getElementById("f-preview");
+  ta.select();
+  document.execCommand("copy");
+  status.textContent = "✓ 已複製！可直接貼給客服 LINE";
+  setTimeout(() => { status.textContent = ""; }, 3000);
+}
+
+updateMessage();
+</script>
+</body>
+</html>

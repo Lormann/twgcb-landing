@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TWGCB-05-001 合規體檢報告 — demo-enterprise-before（100% 脫敏互動示範報告）</title>
+<style>
+/*
+ * idanBean Technology — 品牌 CSS 設計系統
+ * 來源：59-brand-style-guide.md + notes-dashboard-ui-style-guide-20260329.md
+ * 適用：security-education 系列所有 HTML 文件
+ *
+ * 使用方式（開發時引用）：
+ *   <link rel="stylesheet" href="../../_factory/brand/idanbean.css">
+ *
+ * 使用方式（內嵌到 HTML，打包給客戶）：
+ *   把 :root 以下的 CSS variables 複製到 <style> 標籤內
+ */
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── 品牌 CSS 變數 ── */
+:root {
+  /* === 品牌主色 === */
+  --brand-green:        #08796B;  /* 原始品牌綠（名片 Pantone P 131-15U） */
+  --brand-green-dark:   #067060;  /* Dashboard 調暗版（WCAG AA 通過） */
+  --brand-gray:         #3F2F33;  /* 品牌深灰（主要文字，Pantone P 179-15U） */
+  --brand-red:          #A43B30;  /* 暖紅棕（錯誤/停用，Pantone P 54-15U） */
+  --brand-yellow:       #8B6914;  /* 暖黃（警示，WCAG AA 調暗版） */
+  --mid-gray:           #898989;  /* 中灰（次要文字/disabled，Pantone P 179-9U） */
+
+  /* === 頁面背景 === */
+  --bg:                 #F5F7F6;  /* 頁面背景（極淺灰綠） */
+  --surface:            #FFFFFF;  /* 卡片/表格背景 */
+  --surface-2:          #F5F7F6;  /* 次要背景（與頁面同色） */
+  --border:             #E5E7EB;  /* 標準邊框（輸入框/分隔線） */
+  --border-light:       #F0F0F0;  /* 輕邊框（表格行/sidebar 邊框） */
+  --table-header-bg:    #FAFBFA;  /* 表格 header 背景 */
+
+  /* === 語意色（狀態 badge） === */
+  --green-soft:         #E8F5F0;  /* 啟用狀態背景 */
+  --red-soft:           #FEF2F2;  /* 停用狀態背景 */
+  --yellow-soft:        #FFFBEB;  /* 警示狀態背景 */
+  --green-border:       rgba(8, 121, 107, 0.18);
+  --red-border:         rgba(164, 59, 48, 0.18);
+  --yellow-border:      rgba(139, 105, 20, 0.18);
+
+  /* === 文字色 === */
+  --text-primary:       #3F2F33;  /* 主要文字 */
+  --text-secondary:     #6E6E73;  /* 次要文字/nav inactive */
+  --text-muted:         #898989;  /* 輔助/disabled 文字 */
+
+  /* === 圓角 === */
+  --radius:             14px;     /* 卡片圓角 */
+  --radius-sm:          8px;      /* 小元件圓角 */
+  --radius-badge:       12px;     /* Badge/nav active 圓角 */
+  --radius-btn:         6px;      /* 按鈕圓角 */
+
+  /* === 陰影 === */
+  --shadow:             0 2px 16px rgba(63, 47, 51, 0.08), 0 1px 4px rgba(63, 47, 51, 0.04);
+  --shadow-lg:          0 8px 40px rgba(63, 47, 51, 0.12), 0 2px 8px rgba(63, 47, 51, 0.06);
+
+  /* === 字型 === */
+  --font-sans:          "Noto Sans TC", Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  --font-mono:          "SF Mono", "Fira Code", Menlo, monospace;
+}
+
+/* ── 基礎排版 ── */
+html, body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* ── 標題層級 ── */
+h1 { font-size: 2rem;   font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); }
+h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary); }
+h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); }
+h4 { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); }
+
+p  { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 0.75rem; }
+
+/* ── 卡片 ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 28px;
+}
+.card-accent { border-top: 3px solid var(--brand-green); }
+
+/* ── 資訊盒 ── */
+.box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+}
+.box-green  { background: var(--green-soft);  border-color: var(--green-border);  border-left: 3px solid var(--brand-green); }
+.box-red    { background: var(--red-soft);    border-color: var(--red-border);    border-left: 3px solid var(--brand-red); }
+.box-yellow { background: var(--yellow-soft); border-color: var(--yellow-border); border-left: 3px solid var(--brand-yellow); }
+.box h3 { font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
+.box-green h3  { color: var(--brand-green-dark); }
+.box-red h3    { color: var(--brand-red); }
+.box-yellow h3 { color: var(--brand-yellow); }
+
+/* ── Badge / Tag ── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-badge);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.tag-green  { background: var(--green-soft);  color: var(--brand-green-dark); border: 1px solid var(--green-border); }
+.tag-red    { background: var(--red-soft);    color: var(--brand-red);        border: 1px solid var(--red-border); }
+.tag-yellow { background: var(--yellow-soft); color: var(--brand-yellow);     border: 1px solid var(--yellow-border); }
+.tag-gray   { background: var(--surface-2);   color: var(--text-secondary);   border: 1px solid var(--border); }
+
+/* ── 程式碼 ── */
+pre, code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+pre {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  overflow-x: auto;
+  color: var(--text-primary);
+}
+.code-bad  { background: var(--red-soft);   border-color: var(--red-border); }
+.code-good { background: var(--green-soft); border-color: var(--green-border); }
+
+/* ── 按鈕 ── */
+.btn-primary {
+  background: var(--brand-green-dark);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* ── 分隔線裝飾 ── */
+.divider {
+  width: 40px; height: 3px;
+  background: var(--brand-green);
+  border-radius: 2px;
+  margin: 12px 0;
+}
+
+/* ── 表格 ── */
+.compare-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.compare-table th {
+  text-align: left; padding: 8px 12px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border);
+  background: var(--table-header-bg);
+}
+.compare-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-light); color: var(--text-secondary); vertical-align: middle; }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tbody tr:hover td { background: var(--green-soft); }
+
+/* ── 步驟列表 ── */
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps li {
+  counter-increment: step;
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-bottom: 10px; font-size: 0.875rem; color: var(--text-secondary);
+}
+.steps li::before {
+  content: counter(step);
+  flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--brand-green); color: #fff;
+  font-size: 0.7rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; margin-top: 2px;
+}
+
+/* ── Grid ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+/* ── 品牌 Logo 區 ── */
+.brand-logo { display: flex; align-items: center; gap: 8px; }
+.brand-dot  { width: 10px; height: 10px; border-radius: 50%; background: var(--brand-green); }
+.brand-name { font-size: 0.85rem; font-weight: 700; color: var(--brand-green-dark); letter-spacing: 0.02em; }
+
+html, body { max-width: 100%; overflow-x: hidden; }
+.wrap { max-width: 1240px; margin: 28px auto; padding: 0 20px 60px; }
+.wrap h1, .wrap p, .wrap code { overflow-wrap: anywhere; word-break: break-word; }
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-wrap table { min-width: 780px; }
+.mobile-hint { display: none; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 6px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 18px 0; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; text-align: center; }
+.kpi .val { font-size: 1.8rem; font-weight: 700; line-height: 1.2; }
+.kpi .lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+.filter-btn { cursor: pointer; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); font-size: 0.8rem; color: var(--text-primary); }
+.filter-btn.active { background: var(--brand-green-dark); color: #fff; border-color: var(--brand-green-dark); }
+.license-footer { margin-top: 22px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--brand-green); border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; }
+@media (max-width: 820px) {
+  .wrap { margin: 14px auto; padding: 0 12px 40px; }
+  .card { padding: 16px 14px; }
+  .wrap h1 { font-size: 1.28rem; line-height: 1.38; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .kpi { padding: 12px 8px; }
+  .kpi .val { font-size: 1.45rem; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .mobile-hint { display: block; }
+}
+</style>
+</head>
+<body>
+<div style="background:#067060;color:#fff;padding:10px 18px;font-size:0.86rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><span>🔎 <strong>這是 100% 脫敏互動示範報告</strong>（真實套件於 60 秒內自動產出相同格式，歡迎直接點擊下方 PASS / FAIL / L1–L4 篩選按鈕試玩！）</span><a href="./index.html#order" style="background:#fff;color:#067060;padding:5px 12px;border-radius:6px;font-weight:700;text-decoration:none">← 返回銷售頁 / 聯絡客服採購</a></div>
+<div class="wrap">
+  <div class="card card-accent" style="margin-bottom:18px">
+    <div class="brand-logo" style="margin-bottom:10px">
+      <div class="brand-dot"></div>
+      <div class="brand-name">idanBean Technology · TWGCB-05-001 唯讀安全組態健檢報告</div>
+    </div>
+    <h1>AWS 基礎環境合規體檢 — demo-enterprise-before（100% 脫敏互動示範報告）</h1>
+    <div class="divider"></div>
+    <p style="margin-bottom:4px"><strong>基準版本：</strong>TWGCB-05-001_AWS基礎環境政府組態基準 v1.0 (115/06/26)</p>
+    <p style="margin-bottom:4px"><strong>AWS Account ID：</strong><code>123456789012</code>　|　<strong>組織架構：</strong>AWS Organizations (o-demo000000 · Management 管理帳號)　|　<strong>SSO：</strong>已啟用</p>
+    <p style="margin-bottom:0"><strong>執行身分：</strong><code>arn:aws:sts::123456789012:assumed-role/TWGCB-SelfAudit-TempRole/demo-preview</code>　|　<strong>掃描時間：</strong>2026-12-06 10:00:00 CST（耗時 64.2s，100% 唯讀）</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val" style="color:var(--brand-green-dark)">24.6%</div><div class="lbl">符合率（14/57）</div></div>
+    <div class="kpi"><div class="val" style="color:var(--brand-green-dark)">14</div><div class="lbl">PASS 符合</div></div>
+    <div class="kpi"><div class="val" style="color:var(--brand-red)">39</div><div class="lbl">FAIL 待改善</div></div>
+    <div class="kpi"><div class="val" style="color:var(--brand-yellow)">3</div><div class="lbl">WARN 需檢視</div></div>
+    <div class="kpi"><div class="val" style="color:var(--text-secondary)">1</div><div class="lbl">MANUAL / ERROR</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px">
+    <h2 style="margin-bottom:12px">一、帳號資產盤點與分級現況</h2>
+    <p>掃描區域：<strong>17</strong> 個已啟用 Region　|　IAM 使用者：<strong>3</strong>　|　IAM 角色：<strong>24</strong>　|　S3 Buckets：<strong>4</strong>　|　EC2：<strong>2</strong>　|　RDS：<strong>1</strong>　|　EFS：<strong>1</strong>　|　VPC：<strong>17</strong>　|　有運算資源區域：<code>ap-northeast-1</code></p>
+    <div class="grid-2">
+        <div class="box">
+          <h3>L1-免費防護（共 33 項）</h3>
+          <div style="font-size:0.85rem;color:var(--text-primary)">
+            <span class="tag tag-green">PASS 13</span>
+            <span class="tag tag-red">FAIL 18</span>
+            <span class="tag tag-yellow">WARN 2</span>
+          </div>
+        </div>
+        <div class="box">
+          <h3>L2-基礎日誌監控（共 19 項）</h3>
+          <div style="font-size:0.85rem;color:var(--text-primary)">
+            <span class="tag tag-green">PASS 0</span>
+            <span class="tag tag-red">FAIL 19</span>
+            <span class="tag tag-yellow">WARN 0</span>
+          </div>
+        </div>
+        <div class="box">
+          <h3>L3-合規進階（共 4 項）</h3>
+          <div style="font-size:0.85rem;color:var(--text-primary)">
+            <span class="tag tag-green">PASS 1</span>
+            <span class="tag tag-red">FAIL 2</span>
+            <span class="tag tag-yellow">WARN 1</span>
+          </div>
+        </div>
+        <div class="box">
+          <h3>L4-高可用架構（共 1 項）</h3>
+          <div style="font-size:0.85rem;color:var(--text-primary)">
+            <span class="tag tag-green">PASS 0</span>
+            <span class="tag tag-red">FAIL 0</span>
+            <span class="tag tag-yellow">WARN 0</span>
+          </div>
+        </div></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom:8px">二、TWGCB-05-001 全 57 項檢核明細</h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterRows('ALL', this)">全部 (57)</button>
+      <button class="filter-btn" onclick="filterRows('FAIL', this)">僅看 FAIL (39)</button>
+      <button class="filter-btn" onclick="filterRows('WARN', this)">僅看 WARN (3)</button>
+      <button class="filter-btn" onclick="filterRows('PASS', this)">僅看 PASS (14)</button>
+      <button class="filter-btn" onclick="filterTier('L1-免費防護', this)">L1 免費防護 (33)</button>
+      <button class="filter-btn" onclick="filterTier('L2-基礎日誌監控', this)">L2 基礎日誌監控 (19)</button>
+    </div>
+    <div class="mobile-hint">← 手機可左右滑動檢視完整 57 項欄位 →</div>
+    <div class="table-wrap">
+    <table class="compare-table" id="audit-table">
+      <thead>
+        <tr>
+          <th style="width:45px">#</th>
+          <th style="width:170px">TWGCB-ID</th>
+          <th style="width:120px">類別</th>
+          <th style="width:230px">控制項與基準</th>
+          <th style="width:110px">狀態</th>
+          <th>檢查結果與建議處置</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-status="PASS" data-tier="L1-免費防護">
+          <td><strong>01</strong></td>
+          <td><code>TWGCB-05-001-0001</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>主要聯絡資訊</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：設定主要聯絡資訊</div></td>
+          <td><span class="tag tag-green">PASS 符合</span></td>
+          <td>主要聯絡人資訊已設定（雲端維運部 / cloud-ops@example-corp.tw）</td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>02</strong></td>
+          <td><code>TWGCB-05-001-0002</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>安全聯絡人、帳務聯絡人及維運聯絡人資訊</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：安全聯絡人、帳務聯絡人及維運聯絡人資訊各至少一組</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>缺少備用聯絡人：SECURITY, BILLING, OPERATIONS<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>缺少 SECURITY 備用聯絡人</code></li><li><code>缺少 BILLING 備用聯絡人</code></li><li><code>缺少 OPERATIONS 備用聯絡人</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：使用 fix_twgcb.py --id 0002 以最小權限一次補齊三組企業信箱</div></td>
+        </tr>
+        <tr data-status="PASS" data-tier="L1-免費防護">
+          <td><strong>03</strong></td>
+          <td><code>TWGCB-05-001-0003</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>root帳戶存取金鑰</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：停用並刪除所有root帳戶存取金鑰</div></td>
+          <td><span class="tag tag-green">PASS 符合</span></td>
+          <td>Root 帳號已啟用 MFA 驗證</td>
+        </tr>
+        <tr data-status="WARN" data-tier="L1-免費防護">
+          <td><strong>04</strong></td>
+          <td><code>TWGCB-05-001-0004</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>root帳戶多重要素驗證</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-yellow">WARN 需檢視</span></td>
+          <td>Root 已啟用虛擬 MFA，尚未綁定實體硬體 MFA（YubiKey）<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>建議採購硬體安全金鑰或建立例外控管</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：若暫未配置實體硬體金鑰，可留存虛擬 MFA ＋ 禁用 Root 紀錄</div></td>
+        </tr>
+        <tr data-status="PASS" data-tier="L1-免費防護">
+          <td><strong>05</strong></td>
+          <td><code>TWGCB-05-001-0005</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>IAM人員多重要素驗證</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-green">PASS 符合</span></td>
+          <td>Root 帳號無任何長期存取金鑰（Access Keys = 0）</td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>06</strong></td>
+          <td><code>TWGCB-05-001-0006</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>強制執行密碼歷程記錄</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：3以上</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>IAM 密碼原則尚未設定密碼歷程記錄（ReusePrevention = 0，基準 ≥ 24）<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>PasswordReusePrevention: 未設定</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：以 fix_twgcb.py --id 0006 合併更新為 24 次（保留原有設定不覆寫）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>07</strong></td>
+          <td><code>TWGCB-05-001-0007</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>IAM人員密碼最小長度</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：12個字元以上</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>IAM 密碼最小長度為 8 碼（基準 ≥ 14 碼）<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>MinimumPasswordLength: 8</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：以 fix_twgcb.py --id 0007 安全合併調整為 14 碼</div></td>
+        </tr>
+        <tr data-status="PASS" data-tier="L1-免費防護">
+          <td><strong>08</strong></td>
+          <td><code>TWGCB-05-001-0008</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>建立人員時立即產生存取金鑰</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：停用</div></td>
+          <td><span class="tag tag-green">PASS 符合</span></td>
+          <td>所有 IAM 人員建立時未立即產生存取金鑰</td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>09</strong></td>
+          <td><code>TWGCB-05-001-0009</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>IAM人員未使用密碼登入主控台之最長天數</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：45天以下</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>發現 1 位 IAM 使用者之主控台密碼超過 45 天未使用<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>legacy-ops-user（最後登入：186 天前）</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：確認已改走 AWS SSO 後，透過 fix_twgcb.py --id 0009 移除閒置主控台密碼</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>10</strong></td>
+          <td><code>TWGCB-05-001-0010</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>IAM人員未使用存取金鑰之最長天數</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：45天以下</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>發現 1 組有效 Access Key 超過 45 天未使用<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>legacy-ops-user / AKIA****DEMO1（82 天未使用）</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：先執行 Inactive 停用觀察 7 天確認無程式依賴後再刪除</div></td>
+        </tr>
+        <tr data-status="PASS" data-tier="L1-免費防護">
+          <td><strong>11</strong></td>
+          <td><code>TWGCB-05-001-0011</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>每位IAM人員之存取金鑰數量</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：0組或1組</div></td>
+          <td><span class="tag tag-green">PASS 符合</span></td>
+          <td>所有 IAM 使用者皆持有 0 或 1 組有效 Access Key</td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>12</strong></td>
+          <td><code>TWGCB-05-001-0012</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>IAM人員存取金鑰定期更換</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：90天以下</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>發現 2 組有效 Access Key 超過 90 天未輪換<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>ci-deploy-bot / AKIA****DEMO2（已建立 412 天）</code></li><li><code>legacy-ops-user / AKIA****DEMO1（已建立 628 天）</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：改用零金鑰 AWS SSO / GitHub OIDC，或走 5 步零中斷金鑰輪換</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>13</strong></td>
+          <td><code>TWGCB-05-001-0013</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>IAM人員僅可透過IAM群組取得權限</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>發現 2 位 IAM 使用者直接附加政策（未透過 IAM 群組管理）<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>legacy-ops-user: ReadOnlyAccess</code></li><li><code>ci-deploy-bot: PowerUserAccess</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：透過 fix_twgcb.py --id 0013 零中斷遷移至 IAM 群組</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>14</strong></td>
+          <td><code>TWGCB-05-001-0014</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>附加具有完整管理權限之IAM政策</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：禁止</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>偵測到 2 個附加 *:* 完整管理權限之實體<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>Role: AWSReservedSSO_AWSAdministratorAccess_demo</code></li><li><code>Role: legacy-ecs-admin-role</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：移除多餘 *:* 角色；唯一 SSO Admin 依路線 A 留存 5 層補償例外單</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>15</strong></td>
+          <td><code>TWGCB-05-001-0015</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>建立支援用IAM群組</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>尚未建立附加 AWSSupportAccess 之支援用 IAM 群組<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：執行 fix_twgcb.py --id 0015 一鍵建立 AWSSupportGroup（+NT$0）</div></td>
+        </tr>
+        <tr data-status="PASS" data-tier="L1-免費防護">
+          <td><strong>16</strong></td>
+          <td><code>TWGCB-05-001-0016</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>EC2執行個體需透過IAM角色與執行個體設定檔存取AWS資源</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-green">PASS 符合</span></td>
+          <td>全 17 區運作中 EC2（2 台）皆已掛載 IAM Instance Profile</td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>17</strong></td>
+          <td><code>TWGCB-05-001-0017</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>所有AWS區域之IAM存取分析器</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>16/17 個啟用區域尚未啟用 IAM Access Analyzer<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>僅 ap-northeast-1 已啟用，尚缺 16 區</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：執行 fix_twgcb.py --id 0017 平行開啟全 17 區免費外部存取分析器（+NT$0）</div></td>
+        </tr>
+        <tr data-status="PASS" data-tier="L1-免費防護">
+          <td><strong>18</strong></td>
+          <td><code>TWGCB-05-001-0018</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>身分鑑別與存取權限</td>
+          <td><strong>AWSCloudShellFullAccess存取權限</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：依實際需求限制存取權限</div></td>
+          <td><span class="tag tag-green">PASS 符合</span></td>
+          <td>未偵測到任何實體直接附加 AWSCloudShellFullAccess</td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>19</strong></td>
+          <td><code>TWGCB-05-001-0019</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>儲存空間</td>
+          <td><strong>S3儲存貯體連線協定</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：禁止HTTP連線</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>3/4 個 S3 Bucket 尚未於 Bucket Policy 強制拒絕 HTTP<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>corp-app-assets-demo</code></li><li><code>corp-reports-archive-demo</code></li><li><code>corp-staging-uploads-demo</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：以 fix_twgcb.py --id 0019 非破壞性合併 aws:SecureTransport=false Deny 規則</div></td>
+        </tr>
+        <tr data-status="WARN" data-tier="L1-免費防護">
+          <td><strong>20</strong></td>
+          <td><code>TWGCB-05-001-0020</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>儲存空間</td>
+          <td><strong>S3儲存貯體之MFA刪除保護機制</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用，針對存放敏感或關鍵業務資料之S3儲存貯體</div></td>
+          <td><span class="tag tag-yellow">WARN 需檢視</span></td>
+          <td>4 個 S3 Bucket 未啟用 MFA Delete（官方僅限定敏感／關鍵資料桶）<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>請依資料分級表區分機敏業務桶與一般系統桶</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：機敏核心桶設定 MFA Delete，一般靜態與日誌桶列分級排除</div></td>
+        </tr>
+        <tr data-status="WARN" data-tier="L3-合規進階">
+          <td><strong>21</strong></td>
+          <td><code>TWGCB-05-001-0021</code><br><span class="tag tag-gray" style="margin-top:4px">L3-合規進階</span></td>
+          <td>儲存空間</td>
+          <td><strong>S3儲存貯體版本控制</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用，針對存放敏感或關鍵業務資料之S3儲存貯體</div></td>
+          <td><span class="tag tag-yellow">WARN 需檢視</span></td>
+          <td>2/4 個 S3 Bucket 未啟用版本控制（官方僅限定敏感／關鍵資料桶）<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>corp-reports-archive-demo</code></li><li><code>corp-staging-uploads-demo</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：僅對機敏業務桶啟用 Versioning 並搭配 90 天 Lifecycle 控費</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>22</strong></td>
+          <td><code>TWGCB-05-001-0022</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>儲存空間</td>
+          <td><strong>S3儲存貯體封鎖公開存取權</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>帳戶層級 S3 Block Public Access 尚未全開（4 項旗標皆為 false）<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>Account PublicAccessBlock: 未設定</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：確認無公開靜態網站桶後，以 fix_twgcb.py --id 0022 啟用帳戶層級封鎖</div></td>
+        </tr>
+        <tr data-status="PASS" data-tier="L1-免費防護">
+          <td><strong>23</strong></td>
+          <td><code>TWGCB-05-001-0023</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>儲存空間</td>
+          <td><strong>EFS檔案系統靜態資料加密</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-green">PASS 符合</span></td>
+          <td>全 17 區 EFS 檔案系統（1 座）皆已啟用靜態加密</td>
+        </tr>
+        <tr data-status="PASS" data-tier="L1-免費防護">
+          <td><strong>24</strong></td>
+          <td><code>TWGCB-05-001-0024</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>儲存空間</td>
+          <td><strong>RDS靜態資料加密</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-green">PASS 符合</span></td>
+          <td>全 17 區 RDS 資料庫（1 座）皆已啟用靜態加密（aws/rds）</td>
+        </tr>
+        <tr data-status="PASS" data-tier="L1-免費防護">
+          <td><strong>25</strong></td>
+          <td><code>TWGCB-05-001-0025</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>儲存空間</td>
+          <td><strong>RDS資料庫執行個體對外公開存取</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：禁止</div></td>
+          <td><span class="tag tag-green">PASS 符合</span></td>
+          <td>全 17 區 RDS 資料庫皆已關閉對外公開存取（PubliclyAccessible = false）</td>
+        </tr>
+        <tr data-status="MANUAL" data-tier="L4-高可用架構">
+          <td><strong>26</strong></td>
+          <td><code>TWGCB-05-001-0026</code><br><span class="tag tag-gray" style="margin-top:4px">L4-高可用架構</span></td>
+          <td>儲存空間</td>
+          <td><strong>RDS多可用區域部署</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-gray">MANUAL 人工</span></td>
+          <td>偵測到 1 座非正式測試 RDS 未開 Multi-AZ（開啟會使 RDS 月費 ×2）<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>ap-northeast-1: staging-mysql-01 (MultiAZ=false)</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：正式庫建議啟用 Multi-AZ；Dev/Staging 測試庫建議套用例外管理範本省下翻倍月費</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>27</strong></td>
+          <td><code>TWGCB-05-001-0027</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>日誌</td>
+          <td><strong>所有區域啟用CloudTrail</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>偵測到 1 條多區域 CloudTrail 目標 S3 桶已不存在（殭屍 Trail，實質零日誌！）<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>ap-northeast-1: legacy-trail (LatestDeliveryError: NoSuchBucket)</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：以 fix_twgcb.py --id 0027 修復既有 Trail 並串接 90 天 CloudWatch Log Group</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>28</strong></td>
+          <td><code>TWGCB-05-001-0028</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>日誌</td>
+          <td><strong>CloudTrail日誌檔案驗證</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未啟用日誌檔案完整性驗證（LogFileValidationEnabled = false）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：執行 fix_twgcb.py --id 0028 開啟 SHA-256 Digest 驗證（+NT$0）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L3-合規進階">
+          <td><strong>29</strong></td>
+          <td><code>TWGCB-05-001-0029</code><br><span class="tag tag-gray" style="margin-top:4px">L3-合規進階</span></td>
+          <td>日誌</td>
+          <td><strong>所有區域啟用AWS Config</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>17/17 個區域尚未啟用 AWS Config 錄製<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>尚缺 17 區 Recorder</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：以 fix_twgcb.py --id 0029 採「全區單桶 ＋ 僅主區 1 區 Global ＋ 4 次分水嶺法則」省 80% 月費</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>30</strong></td>
+          <td><code>TWGCB-05-001-0030</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>日誌</td>
+          <td><strong>CloudTrail日誌之S3儲存貯體伺服器存取記錄</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 日誌 S3 桶尚未啟用獨立伺服器存取記錄<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：指向獨立 Access Log 桶（工具內建攔截防無限遞迴帳單風暴）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>31</strong></td>
+          <td><code>TWGCB-05-001-0031</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>日誌</td>
+          <td><strong>CloudTrail日誌之SSE-KMS加密</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未設定 SSE-KMS 自管金鑰（CMK）加密<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：建立專屬對稱 CMK（US$1/月）並綁定 Trail（雙重鎖防 S3 唯讀外洩）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>32</strong></td>
+          <td><code>TWGCB-05-001-0032</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>日誌</td>
+          <td><strong>CloudTrail日誌使用之自訂對稱加密CMK每年自動更換</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail CMK 尚未啟用年度自動輪換<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0031 後同步開啟 CMK 每年自動輪換（+NT$0）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>33</strong></td>
+          <td><code>TWGCB-05-001-0033</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>日誌</td>
+          <td><strong>VPC流程日誌</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用，至少記錄被拒絕之封包</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>17/17 個 VPC 尚未啟用 VPC Flow Logs<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>含 ap-northeast-1 主 VPC 與 16 個閒置 Default VPC</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：空 VPC 採方案 A（30 天 CW Logs ~NT$0）、高流量主區採方案 B（同區 S3 REJECT 省 90%+）</div></td>
+        </tr>
+        <tr data-status="PASS" data-tier="L3-合規進階">
+          <td><strong>34</strong></td>
+          <td><code>TWGCB-05-001-0034</code><br><span class="tag tag-gray" style="margin-top:4px">L3-合規進階</span></td>
+          <td>日誌</td>
+          <td><strong>S3儲存貯體物件層級讀取與寫入事件記錄</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用，針對存放敏感或關鍵業務資料之S3儲存貯體</div></td>
+          <td><span class="tag tag-green">PASS 符合</span></td>
+          <td>已針對核心機敏業務桶 corp-pii-vault-demo 啟用 S3 物件層級 Data Events（系統日誌桶排除）</td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>35</strong></td>
+          <td><code>TWGCB-05-001-0035</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控未經授權之API呼叫事件</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控未經授權之API呼叫事件 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>36</strong></td>
+          <td><code>TWGCB-05-001-0036</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控未經MFA登入之主控台操作事件</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控未經MFA登入之主控台操作事件 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>37</strong></td>
+          <td><code>TWGCB-05-001-0037</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控root帳戶存取活動事件</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控root帳戶存取活動事件 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>38</strong></td>
+          <td><code>TWGCB-05-001-0038</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控IAM政策變更</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控IAM政策變更 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>39</strong></td>
+          <td><code>TWGCB-05-001-0039</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控CloudTrail設定變更</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控CloudTrail設定變更 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>40</strong></td>
+          <td><code>TWGCB-05-001-0040</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控AWS管理主控台登入失敗事件</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控AWS管理主控台登入失敗事件 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>41</strong></td>
+          <td><code>TWGCB-05-001-0041</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控CMK停用與刪除排程事件</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控CMK停用與刪除排程事件 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>42</strong></td>
+          <td><code>TWGCB-05-001-0042</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控S3儲存貯體政策變更事件</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控S3儲存貯體政策變更事件 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>43</strong></td>
+          <td><code>TWGCB-05-001-0043</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控AWS Config設定變更事件</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控AWS Config設定變更事件 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>44</strong></td>
+          <td><code>TWGCB-05-001-0044</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控安全群組設定變更事件</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控安全群組設定變更事件 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>45</strong></td>
+          <td><code>TWGCB-05-001-0045</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控網路ACL變更事件</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控網路ACL變更事件 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>46</strong></td>
+          <td><code>TWGCB-05-001-0046</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控網際網路閘道變更事件</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控網際網路閘道變更事件 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>47</strong></td>
+          <td><code>TWGCB-05-001-0047</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控路由表變更事件</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控路由表變更事件 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>48</strong></td>
+          <td><code>TWGCB-05-001-0048</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控VPC設定變更事件</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控VPC設定變更事件 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L2-基礎日誌監控">
+          <td><strong>49</strong></td>
+          <td><code>TWGCB-05-001-0049</code><br><span class="tag tag-gray" style="margin-top:4px">L2-基礎日誌監控</span></td>
+          <td>監控</td>
+          <td><strong>監控AWS Organizations變更事件</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>CloudTrail 尚未串接 CloudWatch Logs（缺少 監控AWS Organizations變更事件 指標篩選與告警）<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：完成 0027 後執行 fix_twgcb.py --id round5-alarms --sso-safe-0036 一次部署全 15 題至單一共用 SNS（US$1.60/月）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L3-合規進階">
+          <td><strong>50</strong></td>
+          <td><code>TWGCB-05-001-0050</code><br><span class="tag tag-gray" style="margin-top:4px">L3-合規進階</span></td>
+          <td>監控</td>
+          <td><strong>Security Hub</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>ap-northeast-1 Security Hub 已開啟但掛載 0 套安全標準（空殼狀態，未執行合規掃描！）<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>ap-northeast-1: EnabledStandards = []</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：僅於主營運 1 區啟用 Security Hub CSPM ＋ CIS v3.0.0 去重模式（避開黑底新版高價套餐）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>51</strong></td>
+          <td><code>TWGCB-05-001-0051</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>網路</td>
+          <td><strong>所有區域啟用EBS磁碟加密</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：啟用</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>17/17 個區域尚未啟用 EBS 磁碟預設加密<div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：執行 fix_twgcb.py --id 0051 全區平行啟用（+NT$0、零停機）</div></td>
+        </tr>
+        <tr data-status="PASS" data-tier="L1-免費防護">
+          <td><strong>52</strong></td>
+          <td><code>TWGCB-05-001-0052</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>網路</td>
+          <td><strong>CIFS服務存取範圍</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：僅允許來自受信任IP位址或CIDR區段，不得使用0.0.0.0/0或::/0</div></td>
+          <td><span class="tag tag-green">PASS 符合</span></td>
+          <td>全 17 區安全群組皆無對外開放 CIFS/SMB TCP 445 埠</td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>53</strong></td>
+          <td><code>TWGCB-05-001-0053</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>網路</td>
+          <td><strong>限制網路ACL對遠端管理服務埠之存取</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：禁止來自0.0.0.0/0之遠端伺服器管理連線</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>17/17 個預設 NACL 允許 0.0.0.0/0 存取 TCP 22 / 3389<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>16 個 0-ENI 閒置 VPC 可自動插入 #50/#51 Deny；1 個現役 VPC 需先加 #40 公司固定 IP Allow</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：執行 fix_twgcb.py --id 0053（內建 ENI=0 防斷線機制，絕不誤擋現役主機）</div></td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>54</strong></td>
+          <td><code>TWGCB-05-001-0054</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>網路</td>
+          <td><strong>限制安全群組IPv4遠端管理之存取</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：禁止來自0.0.0.0/0之遠端伺服器管理連線</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>發現 4 顆安全群組對 0.0.0.0/0 開放 SSH 22 / RDP 3389<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>[ap-northeast-1] sg-0a1b2c3d (launch-wizard-1, ENI=0)</code></li><li><code>[ap-northeast-1] sg-0e4f5a6b (launch-wizard-2, ENI=0)</code></li><li><code>[us-east-1] sg-0c7d8e9f (old-test-sg, ENI=0)</code></li><li><code>[ap-northeast-1] sg-01112222 (prod-bastion, ENI=1 — 現役跳板機自動保護跳過)</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：以 --delete-idle-sg 安全清除 3 顆閒置 SG；現役跳板機改走免費 AWS SSM Session Manager</div></td>
+        </tr>
+        <tr data-status="PASS" data-tier="L1-免費防護">
+          <td><strong>55</strong></td>
+          <td><code>TWGCB-05-001-0055</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>網路</td>
+          <td><strong>限制安全群組IPv6遠端管理之存取</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：禁止來自::/0之遠端伺服器管理連線</div></td>
+          <td><span class="tag tag-green">PASS 符合</span></td>
+          <td>全 17 區安全群組皆無對 IPv6 ::/0 開放 SSH 22 / RDP 3389</td>
+        </tr>
+        <tr data-status="FAIL" data-tier="L1-免費防護">
+          <td><strong>56</strong></td>
+          <td><code>TWGCB-05-001-0056</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>網路</td>
+          <td><strong>VPC預設安全群組流量限制</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：限制所有傳入與傳出流量</div></td>
+          <td><span class="tag tag-red">FAIL 待改善</span></td>
+          <td>17 個 VPC 預設安全群組（default）仍留有傳入／傳出規則<ul style='margin:6px 0 0 16px;font-size:0.78rem;color:var(--text-secondary)'><li><code>全數確認 ENI=0 可安全平行清空</code></li></ul><div style='margin-top:4px;font-size:0.78rem;color:var(--brand-green-dark)'>建議：執行 fix_twgcb.py --id 0056 一鍵平行清空全區 0-ENI default SG（+NT$0）</div></td>
+        </tr>
+        <tr data-status="PASS" data-tier="L1-免費防護">
+          <td><strong>57</strong></td>
+          <td><code>TWGCB-05-001-0057</code><br><span class="tag tag-gray" style="margin-top:4px">L1-免費防護</span></td>
+          <td>網路</td>
+          <td><strong>EC2中繼資料服務版本</strong><div style="font-size:0.76rem;color:var(--text-muted)">基準：IMDSv2</div></td>
+          <td><span class="tag tag-green">PASS 符合</span></td>
+          <td>全 17 區運作中 EC2（2 台）皆已強制啟用 IMDSv2（HttpTokens = required）</td>
+        </tr></tbody>
+    </table>
+    </div>
+  </div>
+  <div class="license-footer"><div><strong>正版商業授權證明：</strong>本檢測工具由艾即思科技股份有限公司（idanBean Technology）正式授權予 <strong>示範企業股份有限公司（官方互動預覽版）（統編：12345678）</strong>｜訂單編號：IB-DEMO-PREVIEW｜正版交付包將烙印貴單位專屬授權證明</div><div style="margin-top:4px;color:var(--text-muted)">※ 本報告依國家資通安全研究院公開標準 TWGCB-05-001 v1.0 產生，僅供被授權單位內部合規檢視與稽核佐證使用，未經書面同意禁止轉散布本檢測套件。</div></div>
+</div>
+<script>
+function setActive(btn) { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+function filterRows(status, btn) {
+  setActive(btn);
+  document.querySelectorAll('#audit-table tbody tr').forEach(tr => {
+    tr.style.display = (status === 'ALL' || tr.dataset.status === status) ? '' : 'none';
+  });
+}
+function filterTier(tier, btn) {
+  setActive(btn);
+  document.querySelectorAll('#audit-table tbody tr').forEach(tr => {
+    tr.style.display = (tr.dataset.tier === tier) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
